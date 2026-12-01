@@ -57,19 +57,10 @@ namespace C
 #error "unknown shell"
 #endif
 
-#ifdef __MINGW32__
-// Multi-byte characters are not rendered correctly. Use substitutes.
-#define COMMAND_ICON ">"
-#define SUCCESS_ICON "#"
-#define FAILURE_ICON "#"
-#define WAITING_ICON "?"
-#else
 #define COMMAND_ICON ""
 #define SUCCESS_ICON ""
 #define FAILURE_ICON ""
 #define WAITING_ICON "󰞌"
-#endif
-
 #define PROMPT_SYMBOL COMMAND_ICON
 #define ESCAPE "\x1B"
 #define LEFT_SQUARE_BRACKET "\x5B"
