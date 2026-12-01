@@ -129,7 +129,7 @@ command grep -Fiq microsoft /proc/version && . $HOME/.bash_aliases_wsl.bash
 
 # ConPTY uses code page 437, which prevents displaying Nerd Fonts characters.
 # Tell it to use UTF-8 instead.
-[ command -v cmd.exe &>/dev/null ] && cmd.exe //c 'chcp 65001'
+command -v cmd &>/dev/null && cmd //c 'chcp 65001' &>/dev/null
 
 # Pre-command for command timing. It will be called just before any command is
 # executed.

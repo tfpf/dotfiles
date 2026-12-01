@@ -245,7 +245,7 @@ bashcompinit
 
 select-word-style bash
 
-[ command -v cmd.exe &>/dev/null ] && cmd.exe //c 'chcp 65001'
+command -v cmd &>/dev/null && cmd //c 'chcp 65001' &>/dev/null
 
 ###############################################################################
 # User-defined aliases.
