@@ -3,6 +3,7 @@ background                     = #000000
 background-blur-radius         = 16
 background-opacity             = 0.8
 bold-is-bright                 = true
+cursor-click-to-move           = false
 cursor-style                   = bar
 cursor-style-blink             = false
 focus-follows-mouse            = true
