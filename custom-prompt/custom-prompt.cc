@@ -62,6 +62,7 @@ namespace C
 #define FAILURE_ICON ""
 #define WAITING_ICON "󰞌"
 #define PROMPT_SYMBOL COMMAND_ICON
+#define LAST_COMMAND_TRUNCATION " ... "
 #define ESCAPE "\x1B"
 #define LEFT_SQUARE_BRACKET "\x5B"
 #define BACKSLASH "\x5C"
@@ -592,15 +593,27 @@ void notify_desktop(std::string_view const& last_command, int exit_code, Interva
  */
 void write_report(std::string_view const& last_command, int exit_code, Interval const& interval, std::size_t columns)
 {
-    std::size_t left_piece_len = columns * 3 / 8;
-    std::size_t right_piece_len = left_piece_len;
+    // Reserve some blank space to the left of the report and some space for
+    // the additional text in the report other than the command.
+    std::size_t left_reserved_len = 10;
+    std::size_t extra_reserved_len = 30;
+    // If the command were to be truncated in the middle, what is the shortest
+    // it could become?
+    std::size_t last_command_truncation_len = sizeof LAST_COMMAND_TRUNCATION - 1;
+    std::size_t last_command_truncated_min_len = 2 + last_command_truncation_len;
+    std::size_t last_command_available_len
+        = columns <= left_reserved_len + extra_reserved_len + last_command_truncated_min_len
+        ? last_command_truncated_min_len
+        : columns - left_reserved_len - extra_reserved_len;
     std::ostringstream report_stream;
-    if (last_command.size() <= left_piece_len + right_piece_len + 5)
+    if (last_command.size() <= last_command_available_len)
     {
         report_stream << COMMAND_ICON " " << last_command;
     }
     else
     {
+        std::size_t left_piece_len = (last_command_available_len - last_command_truncation_len) / 2;
+        std::size_t right_piece_len = left_piece_len;
         LOG_DEBUG(
             logger, "Breaking command into pieces",
             { { "left_piece_len", left_piece_len }, { "right_piece_len", right_piece_len } }
